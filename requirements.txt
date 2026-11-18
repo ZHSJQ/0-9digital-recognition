@@ -1,0 +1,11 @@
+# 深度学习框架
+torch>=2.0
+torchvision>=0.15
+
+# 网页界面
+streamlit>=1.30
+streamlit-drawable-canvas>=0.9
+
+# 数据处理
+numpy>=1.24
+pillow>=9.0
