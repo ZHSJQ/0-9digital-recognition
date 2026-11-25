@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-mn.py —— 训练手写数字识别模型（v0.1 初版）
+mn.py —— 训练手写数字识别模型（v0.2-dev）
 
 用法：
     python mn.py
@@ -16,30 +16,10 @@ import torchvision
 import torchvision.transforms as transforms
 from torch.utils.data import DataLoader
 
+from model import DigitCNN  # 与网页应用共用同一份结构
+
 # 只做 ToTensor：PIL 图片 → 0~1 的张量
 transform = transforms.Compose([transforms.ToTensor()])
-
-
-class DigitCNN(nn.Module):
-    """手写数字分类用小 CNN。注意：app.py 里还单独写了一份同样的定义。"""
-
-    def __init__(self):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Conv2d(in_channels=1, out_channels=16, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2),
-            nn.Conv2d(in_channels=16, out_channels=32, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2),
-            nn.Flatten(),
-            nn.Linear(32 * 7 * 7, 128),
-            nn.ReLU(),
-            nn.Linear(128, 10),
-        )
-
-    def forward(self, x):
-        return self.net(x)
 
 
 def main():
