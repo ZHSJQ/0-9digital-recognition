@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-app.py —— 手写数字识别网页应用（Streamlit，v0.1）
+app.py —— 手写数字识别网页应用（Streamlit，v0.2-dev）
 
 启动方式：
     streamlit run app.py
@@ -10,35 +10,15 @@ app.py —— 手写数字识别网页应用（Streamlit，v0.1）
 import numpy as np
 import streamlit as st
 import torch
-import torch.nn as nn
 import torchvision.transforms as transforms
 from PIL import Image
 from streamlit_drawable_canvas import st_canvas
 
+from model import DigitCNN  # 与训练脚本共用同一份结构
+
 st.set_page_config(page_title="Handwritten Digit Recognition", layout="centered")
 st.title("✍️ 手写数字识别（MNIST）")
 st.write("在下面的画布上写一个 0~9 的数字，点击 **Predict**，模型会给出预测结果和概率分布。")
-
-
-# 与 mn.py 里一字不差的一份定义（必须保持一致，否则加载权重要报错）
-class DigitCNN(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.net = nn.Sequential(
-            nn.Conv2d(in_channels=1, out_channels=16, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2),
-            nn.Conv2d(in_channels=16, out_channels=32, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2),
-            nn.Flatten(),
-            nn.Linear(32 * 7 * 7, 128),
-            nn.ReLU(),
-            nn.Linear(128, 10),
-        )
-
-    def forward(self, x):
-        return self.net(x)
 
 
 @st.cache_resource
