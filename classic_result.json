@@ -1,0 +1,36 @@
+{
+  "n_train": 10000,
+  "n_test": 2000,
+  "results": [
+    {
+      "name": "KNN (k=3)",
+      "accuracy": 0.9395,
+      "train_time": 0.0,
+      "predict_time": 0.54
+    },
+    {
+      "name": "逻辑回归",
+      "accuracy": 0.907,
+      "train_time": 6.94,
+      "predict_time": 0.04
+    },
+    {
+      "name": "随机森林 (100 棵)",
+      "accuracy": 0.9515,
+      "train_time": 3.61,
+      "predict_time": 0.05
+    },
+    {
+      "name": "SVM (RBF 核)",
+      "accuracy": 0.965,
+      "train_time": 4.99,
+      "predict_time": 2.32
+    },
+    {
+      "name": "CNN（本项目）",
+      "accuracy": 0.9785,
+      "train_time": 50.45,
+      "predict_time": 0.47
+    }
+  ]
+}
