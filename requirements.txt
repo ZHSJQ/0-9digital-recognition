@@ -1,4 +1,4 @@
-# 深度学习框架
+# 深度学习框架（CPU 或 GPU 版本均可）
 torch>=2.0
 torchvision>=0.15
 
@@ -6,6 +6,10 @@ torchvision>=0.15
 streamlit>=1.30
 streamlit-drawable-canvas>=0.9
 
-# 数据处理
+# 数据处理与绘图
 numpy>=1.24
 pillow>=9.0
+matplotlib>=3.7
+
+# 经典算法对比
+scikit-learn>=1.3
