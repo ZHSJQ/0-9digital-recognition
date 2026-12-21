@@ -33,18 +33,13 @@
 | 模拟真人画布输入 | 500 张（经 300×300 画布链路） | **92.60%** |
 | 经典算法对比（同 10000 张训练） | 2000 张测试 | CNN 97.85% · SVM 96.50% · 随机森林 95.15% · KNN 93.95% · 逻辑回归 90.70% |
 
-<p align="center">
-  <img src="figs/train_curve.png" width="47%" alt="训练曲线">
-  <img src="figs/confusion_matrix.png" width="41%" alt="混淆矩阵">
-</p>
-<p align="center">
-  <img src="figs/preprocess_steps.png" width="47%" alt="预处理各阶段">
-  <img src="figs/compare_models.png" width="45%" alt="经典算法对比">
-</p>
-<p align="center">
-  <img src="figs/misclassified.png" width="47%" alt="最自信的错例">
-  <img src="figs/prob_bar.png" width="40%" alt="单图概率分布">
-</p>
+| 训练曲线（5 轮） | 混淆矩阵（测试集 10000 张） |
+| :---: | :---: |
+| ![训练曲线](figs/train_curve.png) | ![混淆矩阵](figs/confusion_matrix.png) |
+| **画布输入的四个阶段** | **经典机器学习算法 vs CNN** |
+| ![预处理各阶段](figs/preprocess_steps.png) | ![经典算法对比](figs/compare_models.png) |
+| **模型最自信却答错的 24 张** | **单张图片的 10 类概率分布** |
+| ![最自信的错例](figs/misclassified.png) | ![单图概率分布](figs/prob_bar.png) |
 
 - 训练 5 轮，CPU 总耗时约 70 秒；模型参数量 206,922（2 层卷积 + 2 层全连接的小 CNN）。
 - 测试集最差的类别是 9（97.82%），最好的是 0（99.90%）；最易混淆的三组为 9→7（7 张）、6→0（6 张）、3→5（5 张）。
