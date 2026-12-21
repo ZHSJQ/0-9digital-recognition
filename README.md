@@ -4,7 +4,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.30%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.1-blue)](CHANGELOG.md)
 
 > 基于 PyTorch 卷积神经网络 + Streamlit 交互画布的手写数字识别系统。
 > MNIST 测试集 **98.98%**，模拟真人画布输入 **92.60%**，含经典算法对比与预处理消融实验。
@@ -62,6 +62,7 @@
 
 | 项目 | 版本 / 说明 |
 | --- | --- |
+| 操作系统 | Windows 10/11、macOS 12+、Linux（开发与测试环境为 macOS Apple Silicon） |
 | Python | ≥ 3.10（开发环境 3.12） |
 | 深度学习框架 | PyTorch ≥ 2.0 + torchvision ≥ 0.15（CPU 即可） |
 | Web 界面 | Streamlit ≥ 1.30 + streamlit-drawable-canvas ≥ 0.9 |
@@ -98,7 +99,23 @@ streamlit run app.py
 ```
 
 浏览器打开 http://localhost:8501，在画布上写 0~9，点 **Predict**。
-macOS 下也可以直接双击 `启动.command`（自动找虚拟环境、缺依赖自动安装、启动应用）。
+也可以不用命令行，直接双击一键启动脚本（自动找虚拟环境、缺依赖自动安装、启动应用）：
+
+| 系统 | 双击这个文件 | 说明 |
+| --- | --- | --- |
+| macOS | `启动.command` | 首次若提示无法打开，在终端执行一次 `chmod +x 启动.command` |
+| Windows | `启动.bat` | 需要已安装 Python 3.10+（安装时勾选 Add python.exe to PATH） |
+
+Windows 下等价的手动命令为：
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+两个脚本都会优先使用项目里的 `.venv`，找不到时再用系统 Python，缺依赖时自动通过清华镜像安装。
 
 **3. 评估与对比实验**
 
@@ -127,6 +144,7 @@ handwritten-digit-recognition/
 ├── preprocess_result.json   # 三套预处理对比结果
 ├── figs/                    # README 与报告中使用的全部图片
 ├── 启动.command             # macOS 一键启动脚本
+├── 启动.bat                 # Windows 一键启动脚本
 ├── requirements.txt         # 依赖清单
 ├── CHANGELOG.md             # 更新日志
 └── LICENSE                  # MIT 许可
@@ -148,6 +166,7 @@ handwritten-digit-recognition/
 | `preprocess_result.json` | 三套预处理的对比结果 |
 | `figs/` | 报告中使用的全部图片 |
 | `启动.command` | macOS 一键启动脚本（自动检查依赖并打开网页应用） |
+| `启动.bat` | Windows 一键启动脚本（功能同上，自动使用 `.venv\Scripts\python.exe`） |
 
 ## 实验与脚本
 
@@ -220,7 +239,7 @@ CNN 比最强的经典算法 SVM 高 1.35 个百分点，但训练时间约十�
 
 | 署名 | 负责环节 | 主要贡献 |
 | --- | --- | --- |
-| **ZHSJQ** | 训练调优与统稿 | `mn.py` 训练循环与超参数试验、验证集评估与最优权重保存、`启动.command`、文档统稿 |
+| **ZHSJQ** | 训练调优与统稿 | `mn.py` 训练循环与超参数试验、验证集评估与最优权重保存、`启动.command` / `启动.bat`、文档统稿 |
 | **DataPrep-09** | 数据与预处理 | `mn.py` 的训练/验证/测试切分、`app.py` 的 `canvas_to_28()` 五步预处理、`preprocess_compare.py` 对比实验 |
 | **CNN-Arch** | 模型结构 | `model.py` 的 `DigitCNN` 结构设计与参数量核算、结构自检 |
 | **Eval-Lab** | 评估与对比 | `evaluate.py` 测试集评估与错例分析、`compare_classic.py` 经典算法对比 |
@@ -230,17 +249,18 @@ CNN 比最强的经典算法 SVM 高 1.35 个百分点，但训练时间约十�
 
 | 版本 | 日期 | 主要内容 | 画布输入准确率 | 对比上一版 |
 | --- | --- | --- | --- | --- |
-| [v1.0.0](CHANGELOG.md#100---2026-12-07) | 2026-12-07 | 文档定稿：README 重写、CHANGELOG、MIT 许可，正式发布 | 92.60% | [v0.8.0…v1.0.0](https://github.com/ZHSJQ/0-9-/compare/v0.8.0...v1.0.0) |
-| v0.8.0 | 2026-12-06 | 一键启动脚本 `启动.command`，补全 matplotlib / scikit-learn 依赖 | 92.60% | [v0.7.0…v0.8.0](https://github.com/ZHSJQ/0-9-/compare/v0.7.0...v0.8.0) |
-| v0.7.0 | 2026-12-06 | 报告配图脚本 `make_figs.py`（样本图、训练曲线、概率分布） | 92.60% | [v0.6.0…v0.7.0](https://github.com/ZHSJQ/0-9-/compare/v0.6.0...v0.7.0) |
-| v0.6.0 | 2026-12-05 | 三套预处理对比实验 `preprocess_compare.py`：82.60% → 87.80% → 92.60% | 92.60% | [v0.5.0…v0.6.0](https://github.com/ZHSJQ/0-9-/compare/v0.5.0...v0.6.0) |
-| v0.5.0 | 2026-12-04 | 经典算法对比 `compare_classic.py`：KNN / 逻辑回归 / 随机森林 / SVM vs CNN | 92.60% | [v0.4.0…v0.5.0](https://github.com/ZHSJQ/0-9-/compare/v0.4.0...v0.5.0) |
-| v0.4.0 | 2026-12-03 | 测试集评估 `evaluate.py`：98.98%、混淆矩阵、24 张最自信错例 | 92.60% | [v0.3.0…v0.4.0](https://github.com/ZHSJQ/0-9-/compare/v0.3.0...v0.4.0) |
-| v0.3.0 | 2026-12-02 | 重写画布预处理（裁剪 → 等比缩放 → 居中），空画布拦截与置信度提示 | 92.60%（+4.8） | [v0.2.0…v0.3.0](https://github.com/ZHSJQ/0-9-/compare/v0.2.0...v0.3.0) |
-| v0.2.0 | 2026-11-25 | 抽出 `model.py` 共用结构；验证集、逐轮评估、保存最优权重；统一归一化 | 87.80%（+5.2） | [v0.1.0…v0.2.0](https://github.com/ZHSJQ/0-9-/compare/v0.1.0...v0.2.0) |
+| [v1.0.1](CHANGELOG.md#101---2026-12-21) | 2026-12-21 | 新增 Windows 一键启动脚本 `启动.bat`，补充双平台启动说明 | 92.60% | [v1.0.0…v1.0.1](https://github.com/ZHSJQ/0-9digital-recognition/compare/v1.0.0...v1.0.1) |
+| [v1.0.0](CHANGELOG.md#100---2026-12-07) | 2026-12-07 | 文档定稿：README 重写、CHANGELOG、MIT 许可，正式发布 | 92.60% | [v0.8.0…v1.0.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.8.0...v1.0.0) |
+| v0.8.0 | 2026-12-06 | 一键启动脚本 `启动.command`，补全 matplotlib / scikit-learn 依赖 | 92.60% | [v0.7.0…v0.8.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.7.0...v0.8.0) |
+| v0.7.0 | 2026-12-06 | 报告配图脚本 `make_figs.py`（样本图、训练曲线、概率分布） | 92.60% | [v0.6.0…v0.7.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.6.0...v0.7.0) |
+| v0.6.0 | 2026-12-05 | 三套预处理对比实验 `preprocess_compare.py`：82.60% → 87.80% → 92.60% | 92.60% | [v0.5.0…v0.6.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.5.0...v0.6.0) |
+| v0.5.0 | 2026-12-04 | 经典算法对比 `compare_classic.py`：KNN / 逻辑回归 / 随机森林 / SVM vs CNN | 92.60% | [v0.4.0…v0.5.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.4.0...v0.5.0) |
+| v0.4.0 | 2026-12-03 | 测试集评估 `evaluate.py`：98.98%、混淆矩阵、24 张最自信错例 | 92.60% | [v0.3.0…v0.4.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.3.0...v0.4.0) |
+| v0.3.0 | 2026-12-02 | 重写画布预处理（裁剪 → 等比缩放 → 居中），空画布拦截与置信度提示 | 92.60%（+4.8） | [v0.2.0…v0.3.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.2.0...v0.3.0) |
+| v0.2.0 | 2026-11-25 | 抽出 `model.py` 共用结构；验证集、逐轮评估、保存最优权重；统一归一化 | 87.80%（+5.2） | [v0.1.0…v0.2.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.1.0...v0.2.0) |
 | v0.1.0 | 2026-11-18 | 首个可运行版本：CNN 训练脚本 + Streamlit 画布页面 | 82.60% | 首个版本 |
 
-**逐版本对比**：上表「对比上一版」直接指向 GitHub 的两个标签对比页，可以逐行查看每个版本新增或修改了哪些文件；也可以在仓库的 [Compare 页面](https://github.com/ZHSJQ/0-9-/compare) 任选两个标签做跨版本对比。
+**逐版本对比**：上表「对比上一版」直接指向 GitHub 的两个标签对比页，可以逐行查看每个版本新增或修改了哪些文件；也可以在仓库的 [Compare 页面](https://github.com/ZHSJQ/0-9digital-recognition/compare) 任选两个标签做跨版本对比。
 
 完整更新记录见 [CHANGELOG.md](CHANGELOG.md)，每个版本条目顶部同样附有与上一版的对比链接。
 

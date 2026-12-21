@@ -2,9 +2,24 @@
 
 本项目的所有重要变更都记录在此文件中，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.1] - 2026-12-21
+
+> 对比上一版：[v1.0.0...v1.0.1](https://github.com/ZHSJQ/0-9digital-recognition/compare/v1.0.0...v1.0.1)
+
+补齐 Windows 下的启动体验，明确适用环境。
+
+### 新增
+
+- `启动.bat`：Windows 一键启动脚本，与 `启动.command` 功能对应——优先使用 `.venv\Scripts\python.exe`，否则调用系统 `python`；缺少 `streamlit` / `torch` 时自动通过清华镜像安装依赖，然后启动 `streamlit run app.py` 并自动打开浏览器
+- README 补充双平台一键启动说明表、Windows 手动命令、适用操作系统行与项目结构条目
+
+### 变更
+
+- README、CHANGELOG 版本号更新为 v1.0.1
+
 ## [1.0.0] - 2026-12-07
 
-> 对比上一版：[v0.8.0...v1.0.0](https://github.com/ZHSJQ/0-9-/compare/v0.8.0...v1.0.0)
+> 对比上一版：[v0.8.0...v1.0.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.8.0...v1.0.0)
 
 课程实践报告定稿，正式发布。
 
@@ -17,7 +32,7 @@
 
 ## [0.8.0] - 2026-12-06
 
-> 对比上一版：[v0.7.0...v0.8.0](https://github.com/ZHSJQ/0-9-/compare/v0.7.0...v0.8.0)
+> 对比上一版：[v0.7.0...v0.8.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.7.0...v0.8.0)
 
 补齐运行体验与依赖声明。
 
@@ -28,7 +43,7 @@
 
 ## [0.7.0] - 2026-12-06
 
-> 对比上一版：[v0.6.0...v0.7.0](https://github.com/ZHSJQ/0-9-/compare/v0.6.0...v0.7.0)
+> 对比上一版：[v0.6.0...v0.7.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.6.0...v0.7.0)
 
 生成报告与 README 所需的全部配图。
 
@@ -39,7 +54,7 @@
 
 ## [0.6.0] - 2026-12-05
 
-> 对比上一版：[v0.5.0...v0.6.0](https://github.com/ZHSJQ/0-9-/compare/v0.5.0...v0.6.0)
+> 对比上一版：[v0.5.0...v0.6.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.5.0...v0.6.0)
 
 量化画布预处理各步骤对实际识别率的影响（报告第四章核心实验）。
 
@@ -53,7 +68,7 @@
 
 ## [0.5.0] - 2026-12-04
 
-> 对比上一版：[v0.4.0...v0.5.0](https://github.com/ZHSJQ/0-9-/compare/v0.4.0...v0.5.0)
+> 对比上一版：[v0.4.0...v0.5.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.4.0...v0.5.0)
 
 回应题目「经典机器学习算法实践」要求，补充横向对比。
 
@@ -73,7 +88,7 @@
 
 ## [0.4.0] - 2026-12-03
 
-> 对比上一版：[v0.3.0...v0.4.0](https://github.com/ZHSJQ/0-9-/compare/v0.3.0...v0.4.0)
+> 对比上一版：[v0.3.0...v0.4.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.3.0...v0.4.0)
 
 建立完整的测试集评估体系。
 
@@ -89,7 +104,7 @@
 
 ## [0.3.0] - 2026-12-02
 
-> 对比上一版：[v0.2.0...v0.3.0](https://github.com/ZHSJQ/0-9-/compare/v0.2.0...v0.3.0)
+> 对比上一版：[v0.2.0...v0.3.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.2.0...v0.3.0)
 
 重写画布预处理，解决「MNIST 上很准、真人写出来认不对」的问题。
 
@@ -107,7 +122,7 @@
 
 ## [0.2.0] - 2026-11-25
 
-> 对比上一版：[v0.1.0...v0.2.0](https://github.com/ZHSJQ/0-9-/compare/v0.1.0...v0.2.0)
+> 对比上一版：[v0.1.0...v0.2.0](https://github.com/ZHSJQ/0-9digital-recognition/compare/v0.1.0...v0.2.0)
 
 训练管线定型：补齐验证流程，统一训练与推理的输入分布。
 
@@ -130,7 +145,7 @@
 
 ## [0.1.0] - 2026-11-18
 
-> 首个版本：[浏览 v0.1.0 代码](https://github.com/ZHSJQ/0-9-/tree/v0.1.0)
+> 首个版本：[浏览 v0.1.0 代码](https://github.com/ZHSJQ/0-9digital-recognition/tree/v0.1.0)
 
 首个可运行版本：跑通「训练 CNN → 保存权重 → 网页画布识别」全流程。
 
